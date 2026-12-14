@@ -1,0 +1,28 @@
+# Dependencies
+node_modules/
+
+# Build output
+frontend/build/
+dist/
+
+# Environment files (copy the .env.example files instead)
+.env
+.env.local
+!.env.example
+
+# Local MySQL data/binaries for development
+.mysql/
+
+# Original source archive
+archive/
+
+# Logs and OS files
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
+
+# Editors
+.vscode/*
+!.vscode/extensions.json
+.idea/
