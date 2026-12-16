@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 480" width="480" height="480" font-family="'Plus Jakarta Sans','Segoe UI',Roboto,Arial,sans-serif" text-anchor="middle">
+  <title>Ujla Ghar Dishwash Liquid (Lemon), 750 ml</title>
+  <rect width="480" height="480" fill="#e5ecf2"/>
+  <circle cx="240" cy="232" r="186" fill="#fff" opacity=".5"/>
+  <ellipse cx="240" cy="406" rx="140" ry="15" fill="#314913" opacity=".2"/>
+  <rect x="208" y="58" width="64" height="38" rx="7" fill="#426119"/>
+      <path d="M216 96h48v20c0 20 62 26 62 66v198a22 22 0 0 1-22 22H176a22 22 0 0 1-22-22V182c0-40 62-46 62-66z" fill="#6ea22a"/>
+      <path d="M216 96h12v24c0 22-56 28-56 66v194a22 22 0 0 0 8 22h-4a22 22 0 0 1-22-22V182c0-40 62-46 62-66z" fill="#fff" opacity=".25"/>
+  <rect x="154" y="196" width="172" height="156" rx="0" fill="#fffdf7"/>
+  <text x="240" y="224" font-size="13.0" font-weight="700" letter-spacing=".8" fill="#537a20">UJLA GHAR</text>
+  <text x="240" y="256.1" font-size="22" font-weight="800" fill="#314913">Dishwash</text>
+  <text x="240" y="281.6" font-size="22" font-weight="800" fill="#314913">Liquid</text>
+  <text x="240" y="307.1" font-size="22" font-weight="800" fill="#314913">(Lemon)</text>
+  <rect x="202.8" y="318" width="74.4" height="24" rx="12" fill="#537a20"/>
+  <text x="240" y="335" font-size="13" font-weight="700" fill="#fff">750 ml</text>
+</svg>

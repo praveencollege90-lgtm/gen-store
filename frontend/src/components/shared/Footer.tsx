@@ -1,12 +1,13 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Clock, Facebook, Instagram, Mail, MapPin, MessageCircle, Phone, Twitter } from 'lucide-react';
-import { toast } from 'sonner@2.0.3';
-import { categories } from '../../data/mockData';
+import { toast } from 'sonner';
+import { useCatalogue } from '../../context/CatalogueContext';
 import { Logo } from '../store/Logo';
 import { STORE, categoryHref } from '../store/storeInfo';
 
 export function Footer() {
+  const { categories } = useCatalogue();
   const [email, setEmail] = useState('');
 
   // Frontend-only for now: the API has no newsletter endpoint.
@@ -16,7 +17,7 @@ export function Footer() {
       toast.error('Please enter a valid email address');
       return;
     }
-    toast.success("You're subscribed! Watch your inbox for weekly offers.");
+    toast.success('Thanks! This is a demo store, so no emails will be sent.');
     setEmail('');
   };
 
@@ -75,7 +76,7 @@ export function Footer() {
             <h3 id="rg-footer-shop">Shop</h3>
             <ul>
               <li><Link to="/products">All products</Link></li>
-              {categories.slice(0, 5).map((c) => (
+              {categories.slice(0, 6).map(({ name: c }) => (
                 <li key={c}>
                   <Link to={categoryHref(c)}>{c}</Link>
                 </li>
@@ -88,6 +89,7 @@ export function Footer() {
             <ul>
               <li><Link to="/login">Login</Link></li>
               <li><Link to="/signup">Create account</Link></li>
+              <li><Link to="/orders">My orders</Link></li>
               <li><Link to="/cart">My cart</Link></li>
               <li><Link to="/wishlist">Wishlist</Link></li>
               <li><Link to="/admin">Admin</Link></li>
@@ -97,11 +99,11 @@ export function Footer() {
           <nav aria-labelledby="rg-footer-help">
             <h3 id="rg-footer-help">Help</h3>
             <ul>
-              <li><a href="#">FAQs</a></li>
-              <li><a href="#">Shipping &amp; delivery</a></li>
-              <li><a href="#">Returns &amp; refunds</a></li>
-              <li><a href="#">Privacy policy</a></li>
-              <li><a href="#">Terms of service</a></li>
+              <li><Link to="/info/faq">FAQs</Link></li>
+              <li><Link to="/info/delivery">Shipping &amp; delivery</Link></li>
+              <li><Link to="/info/returns">Returns &amp; refunds</Link></li>
+              <li><Link to="/info/privacy">Privacy policy</Link></li>
+              <li><Link to="/info/terms">Terms of service</Link></li>
             </ul>
           </nav>
 
@@ -133,9 +135,9 @@ export function Footer() {
         <div className="rg-container">
           <p style={{ margin: 0 }}>© {new Date().getFullYear()} {STORE.name}. All rights reserved.</p>
           <div className="rg-footer-legal">
-            <a href="#">Privacy</a>
-            <a href="#">Terms</a>
-            <a href="#">Cookies</a>
+            <Link to="/info/privacy">Privacy</Link>
+            <Link to="/info/terms">Terms</Link>
+            <Link to="/info/privacy#storage">Cookies</Link>
           </div>
           <div className="rg-pay-badges" aria-label="Payment methods we accept">
             <span>UPI</span>

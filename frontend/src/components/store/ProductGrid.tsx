@@ -1,8 +1,7 @@
-import { Product } from '../../data/mockData';
+import { Product } from '../../types';
 import { useAddToCart } from '../../hooks/useAddToCart';
 import { ProductCard } from '../shared/ProductCard';
-
-const NEW_ARRIVAL_MIN_ID = 17; // the newest few products get a "New" tag
+import { LoadError } from './Feedback';
 
 interface ProductGridProps {
   products: Product[];
@@ -19,11 +18,35 @@ export function ProductGrid({ products, className = 'rg-grid' }: ProductGridProp
         <ProductCard
           key={product.id}
           {...product}
-          isNew={Number(product.id) >= NEW_ARRIVAL_MIN_ID}
           isAdding={pendingId === product.id}
           onAddToCart={() => add(product)}
         />
       ))}
+    </div>
+  );
+}
+
+interface LoadedGridProps {
+  /** What useLoad(() => fetchProducts(...)) returned. */
+  result: { data: { products: Product[] } | null; error: string; loading: boolean; reload: () => void };
+  placeholders: number;
+  className?: string;
+}
+
+/** ProductGrid for a list that is still loading: shows grey cards or an error. */
+export function LoadedGrid({ result, placeholders, className = 'rg-grid' }: LoadedGridProps) {
+  if (result.error) return <LoadError message={result.error} onRetry={result.reload} />;
+  if (!result.data)
+    return (
+      <div className={className} aria-busy="true" aria-label="Loading products">
+        {Array.from({ length: placeholders }, (_, i) => (
+          <div key={i} className="rg-skel" style={{ height: 430, borderRadius: 18 }} />
+        ))}
+      </div>
+    );
+  return (
+    <div style={{ opacity: result.loading ? 0.55 : 1, transition: 'opacity .15s' }} aria-busy={result.loading}>
+      <ProductGrid products={result.data.products} className={className} />
     </div>
   );
 }

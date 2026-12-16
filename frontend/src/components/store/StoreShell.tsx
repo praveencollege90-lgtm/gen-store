@@ -10,10 +10,9 @@ const PAGES_WITHOUT_FLOATING_CART = ['/cart', '/checkout', '/order-receipt'];
 
 /** Header, page, footer and (on phones) a sticky cart bar. */
 export function StoreShell({ children }: { children: ReactNode }) {
-  const { getCartCount, getCartTotal } = useCart();
+  const { count, totals } = useCart();
   const { pathname, hash } = useLocation();
-  const count = getCartCount();
-  const showFloatingCart = count > 0 && !PAGES_WITHOUT_FLOATING_CART.includes(pathname);
+  const showFloatingCart = count > 0 && !PAGES_WITHOUT_FLOATING_CART.some((page) => pathname.startsWith(page));
 
   // Scroll to the top on page change, or to #section when the link has one.
   useEffect(() => {
@@ -39,14 +38,14 @@ export function StoreShell({ children }: { children: ReactNode }) {
       <Footer />
 
       {showFloatingCart && (
-        <Link to="/cart" className="rg-float-cart" aria-label={`View cart: ${count} items, ${formatPrice(getCartTotal())}`}>
+        <Link to="/cart" className="rg-float-cart" aria-label={`View cart: ${count} items, ${formatPrice(totals.subtotal)}`}>
           <span className="rg-float-cart-icon">
             <ShoppingBasket />
             <span className="rg-count">{count}</span>
           </span>
           <span className="rg-float-cart-text">
             <small>{count} {count === 1 ? 'item' : 'items'}</small>
-            <strong>{formatPrice(getCartTotal())}</strong>
+            <strong>{formatPrice(totals.subtotal)}</strong>
           </span>
           <span className="rg-float-cart-cta">
             View cart <ArrowRight />

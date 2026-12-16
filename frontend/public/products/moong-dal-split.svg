@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 480" width="480" height="480" font-family="'Plus Jakarta Sans','Segoe UI',Roboto,Arial,sans-serif" text-anchor="middle">
+  <title>Dadi's Tin Moong Dal (Split), 1 kg</title>
+  <rect width="480" height="480" fill="#f4ecd9"/>
+  <circle cx="240" cy="232" r="186" fill="#fff" opacity=".5"/>
+  <ellipse cx="240" cy="406" rx="140" ry="15" fill="#53480e" opacity=".2"/>
+  <path d="M138 92h204l-8 24 14 268a16 16 0 0 1-16 17H148a16 16 0 0 1-16-17l14-268z" fill="#b8a11f"/>
+      <path d="M138 92h204l-8 24H146z" fill="#907e18"/>
+      <path d="M146 116l-14 268a16 16 0 0 0 16 17h14l8-285z" fill="#fff" opacity=".16"/>
+      <path d="M134 372h212l1 14a16 16 0 0 1-15 15H148a16 16 0 0 1-15-15z" fill="#907e18"/>
+  <rect x="160" y="160" width="160" height="178" rx="12" fill="#fffdf7"/>
+  <text x="240" y="188" font-size="13.0" font-weight="700" letter-spacing=".8" fill="#8a7917">DADI'S TIN</text>
+  <text x="240" y="225.9" font-size="28" font-weight="800" fill="#53480e">Moong</text>
+  <text x="240" y="258.4" font-size="28" font-weight="800" fill="#53480e">Dal</text>
+  <text x="240" y="290.9" font-size="28" font-weight="800" fill="#53480e">(Split)</text>
+  <rect x="211.2" y="304" width="57.6" height="24" rx="12" fill="#8a7917"/>
+  <text x="240" y="321" font-size="13" font-weight="700" fill="#fff">1 kg</text>
+</svg>

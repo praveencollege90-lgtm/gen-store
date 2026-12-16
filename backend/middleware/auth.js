@@ -18,25 +18,15 @@ const authMiddleware = (req, res, next) => {
   }
 };
 
-const verifyToken = (req, res, next) => {
+// For public pages that show a little more to a logged-in user.
+const optionalAuth = (req, res, next) => {
   try {
-    const authHeader = req.headers.authorization;
-
-    if (!authHeader || !authHeader.startsWith("Bearer ")) {
-      return res.status(401).json({ error: "No token provided" });
-    }
-
-    const token = authHeader.split(" ")[1];
-
-    const decoded = jwt.verify(token, process.env.JWT_SECRET);
-
-    // attach decoded payload to request
-    req.user = decoded; // { id, role, email }
-
-    next();
-  } catch (err) {
-    return res.status(401).json({ error: "Invalid or expired token" });
+    const token = (req.headers.authorization || "").split(" ")[1];
+    if (token) req.user = jwt.verify(token, process.env.JWT_SECRET);
+  } catch {
+    // An expired token just means "not logged in" here.
   }
+  next();
 };
 
-module.exports = { authMiddleware, verifyToken };
+module.exports = { authMiddleware, optionalAuth };

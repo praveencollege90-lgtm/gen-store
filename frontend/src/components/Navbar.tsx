@@ -7,6 +7,7 @@ import {
   LogIn,
   LogOut,
   Menu,
+  Package,
   Percent,
   Phone,
   Search,
@@ -20,8 +21,8 @@ import {
 } from 'lucide-react';
 import { useCart } from '../context/CartContext';
 import { useWishlist } from '../context/WishlistContext';
-import { categories } from '../data/mockData';
-import { useAuth } from '../hooks/useAuth';
+import { useAuth } from '../context/AuthContext';
+import { useCatalogue } from '../context/CatalogueContext';
 import { Logo } from './store/Logo';
 import { STORE, categoryHref, categoryIcon } from './store/storeInfo';
 import { formatPrice } from '../lib/format';
@@ -61,7 +62,8 @@ function SearchForm({ id, autoFocus }: { id: string; autoFocus?: boolean }) {
 }
 
 export function Navbar() {
-  const { getCartCount, getCartTotal } = useCart();
+  const { count: cartCount, totals } = useCart();
+  const { categories } = useCatalogue();
   const { ids: wishlistIds } = useWishlist();
   const { user, isLoggedIn, isAdmin, logout } = useAuth();
   const navigate = useNavigate();
@@ -72,7 +74,6 @@ export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const accountRef = useRef<HTMLDivElement>(null);
 
-  const cartCount = getCartCount();
   const activeCategory = location.pathname === '/products' ? searchParams.get('category') : null;
   const firstName = user?.name?.split(' ')[0];
 
@@ -135,7 +136,7 @@ export function Navbar() {
           <div className="rg-announce-side">
             <a href={STORE.phoneHref}>{STORE.phone}</a>
             <span>{STORE.hours}</span>
-            <Link to="/admin">Admin</Link>
+            <Link to="/info/faq">Help</Link>
           </div>
         </div>
       </div>
@@ -195,6 +196,9 @@ export function Navbar() {
                         <strong>{user?.name || 'My account'}</strong>
                         {user?.email && <span>{user.email}</span>}
                       </div>
+                      <Link to="/orders" className="rg-menu-item" role="menuitem">
+                        <Package /> My orders
+                      </Link>
                       <Link to="/cart" className="rg-menu-item" role="menuitem">
                         <ShoppingBag /> My cart
                       </Link>
@@ -265,7 +269,7 @@ export function Navbar() {
                   <Store /> All products
                 </NavLink>
               </li>
-              {categories.map((category) => {
+              {categories.map(({ name: category }) => {
                 const Icon = categoryIcon(category);
                 return (
                   <li key={category}>
@@ -330,7 +334,7 @@ export function Navbar() {
               </Link>
 
               <p className="rg-drawer-label">Shop by category</p>
-              {categories.map((category) => {
+              {categories.map(({ name: category }) => {
                 const Icon = categoryIcon(category);
                 return (
                   <Link
@@ -346,6 +350,14 @@ export function Navbar() {
               <p className="rg-drawer-label">Account</p>
               {isLoggedIn ? (
                 <>
+                  <Link to="/orders" className="rg-drawer-link">
+                    <Package /> My orders
+                  </Link>
+                  {isAdmin && (
+                    <Link to="/admin" className="rg-drawer-link">
+                      <LayoutDashboard /> Admin dashboard
+                    </Link>
+                  )}
                   <button type="button" className="rg-drawer-link" onClick={handleLogout}>
                     <LogOut /> Log out{firstName ? ` (${firstName})` : ''}
                   </button>
@@ -360,9 +372,6 @@ export function Navbar() {
                   </Link>
                 </>
               )}
-              <Link to="/admin" className="rg-drawer-link">
-                <LayoutDashboard /> Admin dashboard
-              </Link>
             </div>
 
             <div className="rg-drawer-foot">
@@ -371,7 +380,7 @@ export function Navbar() {
               </a>
               {cartCount > 0 && (
                 <Link to="/cart" className="rg-btn rg-btn--primary rg-btn--block">
-                  View cart · {formatPrice(getCartTotal())}
+                  View cart · {formatPrice(totals.subtotal)}
                 </Link>
               )}
             </div>

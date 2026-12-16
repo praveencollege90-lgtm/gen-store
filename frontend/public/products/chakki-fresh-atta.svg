@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 480" width="480" height="480" font-family="'Plus Jakarta Sans','Segoe UI',Roboto,Arial,sans-serif" text-anchor="middle">
+  <title>Rangar Select Chakki Fresh Atta, 5 kg</title>
+  <rect width="480" height="480" fill="#f4ecd9"/>
+  <circle cx="240" cy="232" r="186" fill="#fff" opacity=".5"/>
+  <ellipse cx="240" cy="406" rx="140" ry="15" fill="#5a3e13" opacity=".2"/>
+  <path d="M122 110q118-26 236 0l10 130-10 150q-118 22-236 0l-10-150z" fill="#cf9844"/>
+      <path d="M122 110q118-26 236 0l2 24q-120-24-240 0z" fill="#976820"/>
+      <path d="M130 122q110-20 220 0" stroke="#fff" stroke-width="3" stroke-dasharray="9 7" fill="none" opacity=".8"/>
+      <path d="M122 134l-10 106 10 150 20 3-8-150 10-112z" fill="#fff" opacity=".18"/>
+  <rect x="146" y="162" width="188" height="190" rx="12" fill="#fffdf7"/>
+  <text x="240" y="190" font-size="13.0" font-weight="700" letter-spacing=".8" fill="#976820">RANGAR SELECT</text>
+  <text x="240" y="232.2" font-size="30" font-weight="800" fill="#5a3e13">Chakki</text>
+  <text x="240" y="267.0" font-size="30" font-weight="800" fill="#5a3e13">Fresh</text>
+  <text x="240" y="301.8" font-size="30" font-weight="800" fill="#5a3e13">Atta</text>
+  <rect x="211.2" y="318" width="57.6" height="24" rx="12" fill="#976820"/>
+  <text x="240" y="335" font-size="13" font-weight="700" fill="#fff">5 kg</text>
+</svg>

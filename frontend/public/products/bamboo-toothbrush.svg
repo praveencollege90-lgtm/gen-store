@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 480" width="480" height="480" font-family="'Plus Jakarta Sans','Segoe UI',Roboto,Arial,sans-serif" text-anchor="middle">
+  <title>Daant Dost Bamboo Toothbrush, Pack of 4</title>
+  <rect width="480" height="480" fill="#f3e4ea"/>
+  <circle cx="240" cy="232" r="186" fill="#fff" opacity=".5"/>
+  <ellipse cx="240" cy="406" rx="140" ry="15" fill="#37401a" opacity=".2"/>
+  <path d="M126 104l22-24h226l-22 24z" fill="#9fae71"/>
+      <path d="M352 104l22-24v290l-22 28z" fill="#556429"/>
+      <rect x="126" y="104" width="226" height="294" fill="#7a8f3a"/>
+      <rect x="126" y="356" width="226" height="42" fill="#62722e"/>
+  <rect x="146" y="132" width="186" height="196" rx="12" fill="#fffdf7"/>
+  <text x="239" y="160" font-size="13.0" font-weight="700" letter-spacing=".8" fill="#5c6b2c">DAANT DOST</text>
+  <text x="239" y="223.2" font-size="28" font-weight="800" fill="#37401a">Bamboo</text>
+  <text x="239" y="255.6" font-size="28" font-weight="800" fill="#37401a">Toothbrush</text>
+  <rect x="189.2" y="294" width="99.60000000000001" height="24" rx="12" fill="#5c6b2c"/>
+  <text x="239" y="311" font-size="13" font-weight="700" fill="#fff">Pack of 4</text>
+</svg>

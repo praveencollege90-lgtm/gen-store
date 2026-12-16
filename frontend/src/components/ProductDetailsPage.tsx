@@ -12,14 +12,18 @@ import {
   ShoppingBasket,
   Truck,
 } from 'lucide-react';
-import { toast } from 'sonner@2.0.3';
-import { products } from '../data/mockData';
+import { toast } from 'sonner';
 import { useWishlist } from '../context/WishlistContext';
 import { useAddToCart } from '../hooks/useAddToCart';
+import { useLoad } from '../hooks/useLoad';
+import { api, fetchProducts, toProduct } from '../lib/api';
 import { discountPercent, formatPrice } from '../lib/format';
 import { ImageWithFallback } from './figma/ImageWithFallback';
 import { stockStatus } from './shared/ProductCard';
+import { Empty, LoadError, Page, PageSkeleton } from './store/Feedback';
 import { ProductGrid } from './store/ProductGrid';
+import { Reviews } from './store/Reviews';
+import { Stars } from './store/Stars';
 import { STORE, categoryHref } from './store/storeInfo';
 
 const RECENT_KEY = 'rg-recently-viewed';
@@ -49,34 +53,35 @@ export function ProductDetailsPage() {
   const [zoom, setZoom] = useState<{ x: number; y: number } | null>(null);
   const recentIds = useRecentlyViewed(id);
 
-  const product = products.find((p) => p.id === id);
+  const { data: product, error, status: httpStatus, loading, reload } = useLoad(
+    () => api(`/products/${id}`).then((data) => toProduct(data.product)),
+    [id]
+  );
+  const category = product?.category;
+  const { data: sameCategory } = useLoad(
+    async () => (category ? (await fetchProducts({ category, limit: 5 })).products : []),
+    [category]
+  );
+  const { data: recent } = useLoad(async () => (await fetchProducts({ ids: recentIds })).products, [recentIds.join()]);
 
   // Reset the quantity when moving to another product.
   useEffect(() => setQuantity(1), [id]);
 
-  if (!product) {
+  if (httpStatus === 404)
     return (
-      <div className="rg-page">
-        <div className="rg-container">
-          <div className="rg-empty">
-            <div className="rg-empty-icon"><PackageSearch /></div>
-            <h2>Product not found</h2>
-            <p>This product may have been removed or the link is incorrect.</p>
-            <div className="rg-empty-actions">
-              <Link to="/products" className="rg-btn rg-btn--primary">Back to products</Link>
-            </div>
-          </div>
-        </div>
-      </div>
+      <Page>
+        <Empty icon={PackageSearch} title="Product not found" text="This product may have been removed or the link is incorrect.">
+          <Link to="/products" className="rg-btn rg-btn--primary">Back to products</Link>
+        </Empty>
+      </Page>
     );
-  }
+  if (error) return <Page><LoadError message={error} onRetry={reload} /></Page>;
+  // Also while moving from one product to another.
+  if (!product || (loading && product.id !== id)) return <Page><PageSkeleton heights={[520]} /></Page>;
 
-  const similarProducts = products
-    .filter((p) => p.category === product.category && p.id !== product.id)
-    .slice(0, 4);
+  const similarProducts = (sameCategory ?? []).filter((p) => p.id !== product.id).slice(0, 4);
   const recentProducts = recentIds
-    .map((rid) => products.find((p) => p.id === rid))
-    .filter((p): p is (typeof products)[number] => Boolean(p))
+    .flatMap((rid) => recent?.find((p) => p.id === rid) ?? [])
     .slice(0, 4);
 
   const discount = discountPercent(product.price, product.originalPrice);
@@ -152,7 +157,7 @@ export function ProductDetailsPage() {
                 <Heart />
               </button>
             </div>
-            <p className="rg-muted rg-small" style={{ margin: 0, textAlign: 'center' }}>
+            <p className="rg-muted rg-small rg-hover-hint">
               Hover over the image to zoom
             </p>
           </div>
@@ -164,6 +169,14 @@ export function ProductDetailsPage() {
                 {product.category}
               </Link>
               <h1 className="rg-pdp-title">{product.name}</h1>
+              <p className="rg-muted" style={{ margin: '6px 0 0' }}>
+                {[product.brand, product.unit].filter(Boolean).join(' · ')}
+              </p>
+              {product.ratingCount > 0 && (
+                <a href="#reviews" className="rg-pdp-rating">
+                  <Stars rating={product.rating} count={product.ratingCount} size={16} />
+                </a>
+              )}
             </div>
 
             <div>
@@ -249,7 +262,7 @@ export function ProductDetailsPage() {
               <div className="rg-perk">
                 <ShieldCheck />
                 Secure payment
-                <small>UPI, cards, COD</small>
+                <small>Demo UPI, cards, COD</small>
               </div>
               <div className="rg-perk">
                 <RotateCcw />
@@ -259,12 +272,16 @@ export function ProductDetailsPage() {
             </div>
 
             <dl className="rg-details-list">
+              {product.brand && <div><dt>Brand</dt><dd>{product.brand}</dd></div>}
+              {product.unit && <div><dt>Pack size</dt><dd>{product.unit}</dd></div>}
               <div><dt>Category</dt><dd>{product.category}</dd></div>
               <div><dt>Product code</dt><dd>RG-{product.id.padStart(4, '0')}</dd></div>
               <div><dt>Availability</dt><dd>{product.stock > 0 ? `${product.stock} in stock` : 'Out of stock'}</dd></div>
             </dl>
           </div>
         </div>
+
+        <Reviews product={product} onChange={reload} />
 
         {/* Similar Products */}
         {similarProducts.length > 0 && (

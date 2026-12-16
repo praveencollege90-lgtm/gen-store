@@ -1,26 +1,26 @@
-function generateReceipt(fullOrder) {
-  const order = fullOrder.order;
-  const details = fullOrder.details || [];
-  const items = details.map((d) => ({
-    product_id: d.product_id,
-    name: d.product_name,
-    quantity: d.quantity,
-    price: Number(d.price),
-    subtotal: Number(d.price) * Number(d.quantity),
-  }));
-  const total = items.reduce((s, it) => s + it.subtotal, 0);
+function generateReceipt({ order, details }) {
   return {
     order_id: order.id,
-    customer: {
-      id: order.user_id,
-      name: order.customer_name,
-      email: order.email,
-    },
     date: order.date,
-    items,
-    total_amount: Number(order.total_amount) || total,
     status: order.status,
-    address: order.address,
+    customer: { name: order.customer_name, email: order.email, phone: order.phone },
+    address: [order.address, order.city, order.pincode].filter(Boolean).join(", "),
+    payment_method: order.payment_method,
+    payment_status: order.payment_status,
+    items: details.map((d) => ({
+      product_id: d.product_id,
+      name: d.product_name,
+      unit: d.unit,
+      image: d.image,
+      quantity: d.quantity,
+      price: d.price,
+      subtotal: Math.round(d.price * d.quantity * 100) / 100,
+    })),
+    subtotal: order.subtotal,
+    discount: order.discount,
+    promo_code: order.promo_code,
+    delivery_fee: order.delivery_fee,
+    total_amount: order.total_amount,
   };
 }
 

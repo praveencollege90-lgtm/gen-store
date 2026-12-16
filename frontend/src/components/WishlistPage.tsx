@@ -1,15 +1,17 @@
 import { Link } from 'react-router-dom';
 import { Heart } from 'lucide-react';
-import { products } from '../data/mockData';
 import { useWishlist } from '../context/WishlistContext';
-import { ProductGrid } from './store/ProductGrid';
+import { useLoad } from '../hooks/useLoad';
+import { fetchProducts } from '../lib/api';
+import { LoadedGrid } from './store/ProductGrid';
 
 /** Products the shopper saved with the heart button (stored in this browser). */
 export function WishlistPage() {
   const { ids } = useWishlist();
-  const saved = ids
-    .map((id) => products.find((p) => p.id === id))
-    .filter((p): p is (typeof products)[number] => Boolean(p));
+  const result = useLoad(() => fetchProducts({ ids }), [ids.join()]);
+  // Hearts removed on this page disappear at once, without waiting for the server.
+  const saved = result.data?.products.filter((p) => ids.includes(p.id)) ?? [];
+  const isEmpty = ids.length === 0 || (!result.loading && !result.error && saved.length === 0);
 
   return (
     <div className="rg-page">
@@ -23,7 +25,7 @@ export function WishlistPage() {
           </p>
         </header>
 
-        {saved.length === 0 ? (
+        {isEmpty ? (
           <div className="rg-card rg-empty" style={{ maxWidth: 'none' }}>
             <div className="rg-empty-icon">
               <Heart />
@@ -37,7 +39,7 @@ export function WishlistPage() {
             </div>
           </div>
         ) : (
-          <ProductGrid products={saved} />
+          <LoadedGrid result={{ ...result, data: result.data && { products: saved } }} placeholders={Math.min(ids.length, 8)} />
         )}
       </div>
     </div>

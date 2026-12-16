@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 480" width="480" height="480" font-family="'Plus Jakarta Sans','Segoe UI',Roboto,Arial,sans-serif" text-anchor="middle">
+  <title>Dadi's Tin Toor Dal, 1 kg</title>
+  <rect width="480" height="480" fill="#f4ecd9"/>
+  <circle cx="240" cy="232" r="186" fill="#fff" opacity=".5"/>
+  <ellipse cx="240" cy="406" rx="140" ry="15" fill="#62450d" opacity=".2"/>
+  <path d="M138 92h204l-8 24 14 268a16 16 0 0 1-16 17H148a16 16 0 0 1-16-17l14-268z" fill="#d99a1c"/>
+      <path d="M138 92h204l-8 24H146z" fill="#a97816"/>
+      <path d="M146 116l-14 268a16 16 0 0 0 16 17h14l8-285z" fill="#fff" opacity=".16"/>
+      <path d="M134 372h212l1 14a16 16 0 0 1-15 15H148a16 16 0 0 1-15-15z" fill="#a97816"/>
+  <rect x="160" y="160" width="160" height="178" rx="12" fill="#fffdf7"/>
+  <text x="240" y="188" font-size="13.0" font-weight="700" letter-spacing=".8" fill="#a37415">DADI'S TIN</text>
+  <text x="240" y="259.0" font-size="30" font-weight="800" fill="#62450d">Toor Dal</text>
+  <rect x="211.2" y="304" width="57.6" height="24" rx="12" fill="#a37415"/>
+  <text x="240" y="321" font-size="13" font-weight="700" fill="#fff">1 kg</text>
+</svg>

@@ -1,107 +1,76 @@
-import { useEffect, useMemo, useState } from "react";
+import { useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
-import { ChevronRight, SearchX, SlidersHorizontal, X } from "lucide-react";
-import { products, categories, countInCategory } from "../data/mockData";
-import { discountPercent } from "../lib/format";
-import { ProductGrid } from "./store/ProductGrid";
-import { LOW_STOCK_LIMIT } from "./shared/ProductCard";
+import { ChevronLeft, ChevronRight, SearchX, SlidersHorizontal, X } from "lucide-react";
+import { useCatalogue } from "../context/CatalogueContext";
+import { useLoad } from "../hooks/useLoad";
+import { fetchProducts } from "../lib/api";
+import { LoadedGrid } from "./store/ProductGrid";
 
-type SortKey = "featured" | "price-asc" | "price-desc" | "name" | "discount";
-
-const SORT_LABELS: Record<SortKey, string> = {
+const SORT_LABELS = {
   featured: "Featured",
+  bestselling: "Best sellers",
+  rating: "Top rated",
   "price-asc": "Price: Low to High",
   "price-desc": "Price: High to Low",
   name: "Name: A to Z",
   discount: "Biggest discount",
 };
+type SortKey = keyof typeof SORT_LABELS;
 
+const PAGE_SIZE = 12;
+
+// Every filter lives in the URL, so a filtered list can be refreshed, shared
+// and reached again with the Back button.
 export function ProductListingPage() {
+  const { categories } = useCatalogue();
   const [searchParams, setSearchParams] = useSearchParams();
-  const [searchQuery, setSearchQuery] = useState(searchParams.get("search") || "");
-  const [selectedCategory, setSelectedCategory] = useState(searchParams.get("category") || "");
-  const [sort, setSort] = useState<SortKey>((searchParams.get("sort") as SortKey) || "featured");
-  const [inStockOnly, setInStockOnly] = useState(false);
-  const [lowStockOnly, setLowStockOnly] = useState(false);
-  const [onOfferOnly, setOnOfferOnly] = useState(false);
   const [showFilters, setShowFilters] = useState(false);
 
-  // Follow the URL when the header search or category links change it.
-  useEffect(() => {
-    setSelectedCategory(searchParams.get("category") || "");
-    setSearchQuery(searchParams.get("search") || "");
-    const s = searchParams.get("sort") as SortKey | null;
-    if (s && s in SORT_LABELS) setSort(s);
-  }, [searchParams]);
+  const searchQuery = searchParams.get("search") || "";
+  const selectedCategory = searchParams.get("category") || "";
+  const inStockOnly = searchParams.get("in_stock") === "1";
+  const lowStockOnly = searchParams.get("low_stock") === "1";
+  const onOfferOnly = searchParams.get("on_offer") === "1";
+  const sortParam = searchParams.get("sort") || "";
+  const sort: SortKey = sortParam in SORT_LABELS ? (sortParam as SortKey) : "featured";
+  const page = Math.max(1, Math.floor(Number(searchParams.get("page"))) || 1);
 
+  // Changing a filter starts again from page 1.
   const updateParam = (key: string, value: string) => {
     const next = new URLSearchParams(searchParams);
     if (value) next.set(key, value);
     else next.delete(key);
-    setSearchParams(next, { replace: true });
+    if (key !== "page") next.delete("page");
+    setSearchParams(next, { replace: key !== "page" });
   };
-
+  const toggle = (key: string) => (e: React.ChangeEvent<HTMLInputElement>) =>
+    updateParam(key, e.target.checked ? "1" : "");
   const chooseCategory = (category: string) => {
-    setSelectedCategory(category);
     updateParam("category", category);
     setShowFilters(false);
   };
-
-  const clearSearch = () => {
-    setSearchQuery("");
-    updateParam("search", "");
+  const clearAll = () => setSearchParams({}, { replace: true });
+  const goToPage = (n: number) => {
+    updateParam("page", n > 1 ? String(n) : "");
+    window.scrollTo({ top: 0 });
   };
 
-  const clearAll = () => {
-    setSelectedCategory("");
-    setSearchQuery("");
-    setInStockOnly(false);
-    setLowStockOnly(false);
-    setOnOfferOnly(false);
-    setSearchParams({}, { replace: true });
-  };
-
-  const filteredProducts = useMemo(() => {
-    let filtered = products;
-
-    // Filter by category
-    if (selectedCategory) {
-      filtered = filtered.filter((p) => p.category === selectedCategory);
-    }
-
-    // Filter by search query
-    if (searchQuery) {
-      const q = searchQuery.toLowerCase();
-      filtered = filtered.filter(
-        (p) => p.name.toLowerCase().includes(q) || p.description.toLowerCase().includes(q)
-      );
-    }
-
-    if (inStockOnly) filtered = filtered.filter((p) => p.stock > 0);
-    if (lowStockOnly) filtered = filtered.filter((p) => p.stock > 0 && p.stock <= LOW_STOCK_LIMIT);
-    if (onOfferOnly) filtered = filtered.filter((p) => discountPercent(p.price, p.originalPrice) > 0);
-
-    const sorted = [...filtered];
-    switch (sort) {
-      case "price-asc":
-        sorted.sort((a, b) => a.price - b.price);
-        break;
-      case "price-desc":
-        sorted.sort((a, b) => b.price - a.price);
-        break;
-      case "name":
-        sorted.sort((a, b) => a.name.localeCompare(b.name));
-        break;
-      case "discount":
-        sorted.sort(
-          (a, b) => discountPercent(b.price, b.originalPrice) - discountPercent(a.price, a.originalPrice)
-        );
-        break;
-      default:
-        sorted.sort((a, b) => Number(!!b.featured) - Number(!!a.featured));
-    }
-    return sorted;
-  }, [selectedCategory, searchQuery, inStockOnly, lowStockOnly, onOfferOnly, sort]);
+  const result = useLoad(
+    () =>
+      fetchProducts({
+        search: searchQuery,
+        category: selectedCategory,
+        in_stock: inStockOnly,
+        low_stock: lowStockOnly,
+        on_offer: onOfferOnly,
+        sort,
+        page,
+        limit: PAGE_SIZE,
+      }),
+    [searchParams.toString()]
+  );
+  const total = result.data?.total ?? 0;
+  const pages = result.data?.pages ?? 1;
 
   const activeFilterCount =
     (selectedCategory ? 1 : 0) + (inStockOnly ? 1 : 0) + (lowStockOnly ? 1 : 0) + (onOfferOnly ? 1 : 0);
@@ -148,7 +117,7 @@ export function ProductListingPage() {
           >
             All
           </button>
-          {categories.map((category) => (
+          {categories.map(({ name: category, count }) => (
             <button
               key={category}
               type="button"
@@ -182,16 +151,16 @@ export function ProductListingPage() {
                   onClick={() => chooseCategory("")}
                   className={`rg-filter-opt ${selectedCategory === "" ? "is-active" : ""}`}
                 >
-                  All Products <small>{products.length}</small>
+                  All Products <small>{categories.reduce((n, c) => n + c.count, 0)}</small>
                 </button>
-                {categories.map((category) => (
+                {categories.map(({ name: category, count }) => (
                   <button
                     key={category}
                     type="button"
                     onClick={() => chooseCategory(category)}
                     className={`rg-filter-opt ${selectedCategory === category ? "is-active" : ""}`}
                   >
-                    {category} <small>{countInCategory(category)}</small>
+                    {category} <small>{count}</small>
                   </button>
                 ))}
               </div>
@@ -201,15 +170,15 @@ export function ProductListingPage() {
               <h2 className="rg-filter-title">Availability</h2>
               <div style={{ display: "grid", gap: 12 }}>
                 <label className="rg-check">
-                  <input type="checkbox" checked={inStockOnly} onChange={(e) => setInStockOnly(e.target.checked)} />
+                  <input type="checkbox" checked={inStockOnly} onChange={toggle("in_stock")} />
                   In Stock Only
                 </label>
                 <label className="rg-check">
-                  <input type="checkbox" checked={lowStockOnly} onChange={(e) => setLowStockOnly(e.target.checked)} />
+                  <input type="checkbox" checked={lowStockOnly} onChange={toggle("low_stock")} />
                   Low Stock
                 </label>
                 <label className="rg-check">
-                  <input type="checkbox" checked={onOfferOnly} onChange={(e) => setOnOfferOnly(e.target.checked)} />
+                  <input type="checkbox" checked={onOfferOnly} onChange={toggle("on_offer")} />
                   On offer
                 </label>
               </div>
@@ -237,8 +206,8 @@ export function ProductListingPage() {
                   <SlidersHorizontal /> Filters{activeFilterCount ? ` (${activeFilterCount})` : ""}
                 </button>
                 <p className="rg-muted rg-small" style={{ margin: 0 }} aria-live="polite">
-                  <strong style={{ color: "var(--rg-ink)" }}>{filteredProducts.length}</strong> product
-                  {filteredProducts.length !== 1 ? "s" : ""} found
+                  <strong style={{ color: "var(--rg-ink)" }}>{result.data ? total : "…"}</strong> product
+                  {total !== 1 ? "s" : ""} found
                 </p>
               </div>
               <label>
@@ -247,7 +216,6 @@ export function ProductListingPage() {
                   className="rg-select rg-select--sm"
                   value={sort}
                   onChange={(e) => {
-                    setSort(e.target.value as SortKey);
                     updateParam("sort", e.target.value === "featured" ? "" : e.target.value);
                   }}
                 >
@@ -263,7 +231,7 @@ export function ProductListingPage() {
             {hasAnyFilter && (
               <div className="rg-active-filters">
                 {searchQuery && (
-                  <button type="button" className="rg-active-filter" onClick={clearSearch}>
+                  <button type="button" className="rg-active-filter" onClick={() => updateParam("search", "")}>
                     “{searchQuery}” <X aria-label="Remove" />
                   </button>
                 )}
@@ -273,24 +241,24 @@ export function ProductListingPage() {
                   </button>
                 )}
                 {inStockOnly && (
-                  <button type="button" className="rg-active-filter" onClick={() => setInStockOnly(false)}>
+                  <button type="button" className="rg-active-filter" onClick={() => updateParam("in_stock", "")}>
                     In stock <X aria-label="Remove" />
                   </button>
                 )}
                 {lowStockOnly && (
-                  <button type="button" className="rg-active-filter" onClick={() => setLowStockOnly(false)}>
+                  <button type="button" className="rg-active-filter" onClick={() => updateParam("low_stock", "")}>
                     Low stock <X aria-label="Remove" />
                   </button>
                 )}
                 {onOfferOnly && (
-                  <button type="button" className="rg-active-filter" onClick={() => setOnOfferOnly(false)}>
+                  <button type="button" className="rg-active-filter" onClick={() => updateParam("on_offer", "")}>
                     On offer <X aria-label="Remove" />
                   </button>
                 )}
               </div>
             )}
 
-            {filteredProducts.length === 0 ? (
+            {result.data && result.data.products.length === 0 ? (
               <div className="rg-card rg-empty" style={{ maxWidth: "none" }}>
                 <div className="rg-empty-icon"><SearchX /></div>
                 <h2>No products found</h2>
@@ -302,7 +270,20 @@ export function ProductListingPage() {
                 </div>
               </div>
             ) : (
-              <ProductGrid products={filteredProducts} className="rg-grid rg-grid--3" />
+              <>
+                <LoadedGrid result={result} placeholders={6} className="rg-grid rg-grid--3" />
+                {pages > 1 && (
+                  <nav className="rg-pager" aria-label="Pages">
+                    <button type="button" className="rg-btn rg-btn--outline rg-btn--sm" disabled={page <= 1} onClick={() => goToPage(page - 1)}>
+                      <ChevronLeft /> Previous
+                    </button>
+                    <span aria-live="polite">Page {page} of {pages}</span>
+                    <button type="button" className="rg-btn rg-btn--outline rg-btn--sm" disabled={page >= pages} onClick={() => goToPage(page + 1)}>
+                      Next <ChevronRight />
+                    </button>
+                  </nav>
+                )}
+              </>
             )}
           </div>
         </div>

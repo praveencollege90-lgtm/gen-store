@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 480" width="480" height="480" font-family="'Plus Jakarta Sans','Segoe UI',Roboto,Arial,sans-serif" text-anchor="middle">
+  <title>Kulfi Gali Malai Kulfi, Pack of 6</title>
+  <rect width="480" height="480" fill="#e3eef3"/>
+  <circle cx="240" cy="232" r="186" fill="#fff" opacity=".5"/>
+  <ellipse cx="240" cy="406" rx="140" ry="15" fill="#5e3e48" opacity=".2"/>
+  <path d="M126 104l22-24h226l-22 24z" fill="#ddabbb"/>
+      <path d="M352 104l22-24v290l-22 28z" fill="#926170"/>
+      <rect x="126" y="104" width="226" height="294" fill="#d08aa0"/>
+      <rect x="126" y="356" width="226" height="42" fill="#a66e80"/>
+  <rect x="146" y="132" width="186" height="196" rx="12" fill="#fffdf7"/>
+  <text x="239" y="160" font-size="13.0" font-weight="700" letter-spacing=".8" fill="#9c6878">KULFI GALI</text>
+  <text x="239" y="222.6" font-size="30" font-weight="800" fill="#5e3e48">Malai</text>
+  <text x="239" y="257.4" font-size="30" font-weight="800" fill="#5e3e48">Kulfi</text>
+  <rect x="189.2" y="294" width="99.60000000000001" height="24" rx="12" fill="#9c6878"/>
+  <text x="239" y="311" font-size="13" font-weight="700" fill="#fff">Pack of 6</text>
+</svg>

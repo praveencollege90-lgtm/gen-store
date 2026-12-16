@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 480" width="480" height="480" font-family="'Plus Jakarta Sans','Segoe UI',Roboto,Arial,sans-serif" text-anchor="middle">
+  <title>Doodhiya Masala Chaas, 200 ml</title>
+  <rect width="480" height="480" fill="#e2efe6"/>
+  <circle cx="240" cy="232" r="186" fill="#fff" opacity=".5"/>
+  <ellipse cx="240" cy="406" rx="140" ry="15" fill="#243c53" opacity=".2"/>
+  <path d="M166 138l30-46h104l30 46z" fill="#7ba4ca"/>
+      <rect x="196" y="72" width="104" height="22" rx="3" fill="#3f6b93"/>
+      <path d="M166 138h164v248a14 14 0 0 1-14 14H180a14 14 0 0 1-14-14z" fill="#4f86b8"/>
+      <path d="M166 350q41-24 82 0t82 0v36a14 14 0 0 1-14 14H180a14 14 0 0 1-14-14z" fill="#3e6990"/>
+  <rect x="178" y="158" width="140" height="168" rx="12" fill="#fffdf7"/>
+  <text x="248" y="186" font-size="13.0" font-weight="700" letter-spacing=".8" fill="#3b658a">DOODHIYA</text>
+  <text x="248" y="234.6" font-size="30" font-weight="800" fill="#243c53">Masala</text>
+  <text x="248" y="269.4" font-size="30" font-weight="800" fill="#243c53">Chaas</text>
+  <rect x="210.8" y="292" width="74.4" height="24" rx="12" fill="#3b658a"/>
+  <text x="248" y="309" font-size="13" font-weight="700" fill="#fff">200 ml</text>
+</svg>

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 480" width="480" height="480" font-family="'Plus Jakarta Sans','Segoe UI',Roboto,Arial,sans-serif" text-anchor="middle">
+  <title>Chatpat Junction Masala Potato Chips, 90 g</title>
+  <rect width="480" height="480" fill="#fbe6d4"/>
+  <circle cx="240" cy="232" r="186" fill="#fff" opacity=".5"/>
+  <ellipse cx="240" cy="406" rx="140" ry="15" fill="#5e1a13" opacity=".2"/>
+  <path d="M138 92h204l-8 24 14 268a16 16 0 0 1-16 17H148a16 16 0 0 1-16-17l14-268z" fill="#d1392b"/>
+      <path d="M138 92h204l-8 24H146z" fill="#a32c22"/>
+      <path d="M146 116l-14 268a16 16 0 0 0 16 17h14l8-285z" fill="#fff" opacity=".16"/>
+      <path d="M134 372h212l1 14a16 16 0 0 1-15 15H148a16 16 0 0 1-15-15z" fill="#a32c22"/>
+  <rect x="160" y="160" width="160" height="178" rx="12" fill="#fffdf7"/>
+  <text x="240" y="188" font-size="11.8" font-weight="700" letter-spacing=".8" fill="#9d2b20">CHATPAT JUNCTION</text>
+  <text x="240" y="225.9" font-size="28" font-weight="800" fill="#5e1a13">Masala</text>
+  <text x="240" y="258.4" font-size="28" font-weight="800" fill="#5e1a13">Potato</text>
+  <text x="240" y="290.9" font-size="28" font-weight="800" fill="#5e1a13">Chips</text>
+  <rect x="211.2" y="304" width="57.6" height="24" rx="12" fill="#9d2b20"/>
+  <text x="240" y="321" font-size="13" font-weight="700" fill="#fff">90 g</text>
+</svg>

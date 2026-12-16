@@ -20,6 +20,10 @@ A card component for displaying product information with image, title, price, st
 - `image: string` - Product image URL
 - `category: string` - Product category
 - `stock: number` - Available stock quantity
+- `originalPrice?: number` - MRP, shown struck through with the discount
+- `unit?: string` - Pack size, such as "5 kg"
+- `rating?: number`, `ratingCount?: number` - Average stars and number of reviews
+- `isAdding?: boolean` - Shows the button as busy
 - `onAddToCart?: () => void` - Optional callback when add to cart is clicked
 
 **CSS Classes:**

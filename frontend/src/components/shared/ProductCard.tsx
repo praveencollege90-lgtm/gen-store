@@ -1,7 +1,8 @@
 import { Link } from 'react-router-dom';
 import { Heart, Loader2, ShoppingBasket } from 'lucide-react';
-import { toast } from 'sonner@2.0.3';
+import { toast } from 'sonner';
 import { ImageWithFallback } from '../figma/ImageWithFallback';
+import { Stars } from '../store/Stars';
 import { useWishlist } from '../../context/WishlistContext';
 import { discountPercent, formatPrice } from '../../lib/format';
 
@@ -14,7 +15,9 @@ interface ProductCardProps {
   image: string;
   category: string;
   stock: number;
-  isNew?: boolean;
+  unit?: string;
+  rating?: number;
+  ratingCount?: number;
   isAdding?: boolean;
   onAddToCart?: () => void;
 }
@@ -37,7 +40,9 @@ export function ProductCard({
   image,
   category,
   stock,
-  isNew,
+  unit,
+  rating = 0,
+  ratingCount = 0,
   isAdding,
   onAddToCart,
 }: ProductCardProps) {
@@ -60,7 +65,6 @@ export function ProductCard({
 
       <div className="rg-product-badges">
         {discount > 0 && <span className="rg-tag rg-tag--sale">{discount}% OFF</span>}
-        {isNew && <span className="rg-tag rg-tag--green">New</span>}
         {isOutOfStock && <span className="rg-tag rg-tag--muted">Sold out</span>}
       </div>
 
@@ -79,6 +83,10 @@ export function ProductCard({
         <Link to={`/product/${id}`} className="rg-product-name">
           {name}
         </Link>
+        <div className="rg-product-meta">
+          {unit && <span>{unit}</span>}
+          {ratingCount > 0 && <Stars rating={rating} count={ratingCount} />}
+        </div>
         <p className="rg-product-desc">{description}</p>
 
         <div className="rg-product-foot">

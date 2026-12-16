@@ -1,5 +1,7 @@
 import { useState } from 'react';
-import { products, categories } from '../data/mockData';
+import { useCatalogue } from '../context/CatalogueContext';
+import { useLoad } from '../hooks/useLoad';
+import { fetchProducts } from '../lib/api';
 import {
   ProductCard,
   CategoryCard,
@@ -47,6 +49,9 @@ export function ComponentShowcase() {
   });
 
   const [currentView, setCurrentView] = useState('dashboard');
+  const { categories: categoryList } = useCatalogue();
+  const categories = categoryList.map((c) => c.name);
+  const products = useLoad(() => fetchProducts({ limit: 5 }), []).data?.products ?? [];
 
   const sidebarItems = [
     { id: 'dashboard', label: 'Dashboard', icon: LayoutDashboard, onClick: () => setCurrentView('dashboard'), isActive: currentView === 'dashboard' },
@@ -190,7 +195,7 @@ export function ComponentShowcase() {
           <h2 className="rg-h2">Product cards</h2>
           <p className="rg-lead">Square image, discount and stock badges, wishlist heart and a full-width add button.</p>
           <div className="rg-grid">
-            {[products[0], products[6], products[19], { ...products[2], stock: 0 }].map((product) => (
+            {products.slice(0, 4).map((p, i) => (i === 3 ? { ...p, stock: 0 } : p)).map((product) => (
               <ProductCard
                 key={product.id}
                 {...product}
@@ -226,12 +231,12 @@ export function ComponentShowcase() {
         <section className="showcase-section">
           <h2 className="mb-6">Category Cards</h2>
           <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
-            {categories.map((category) => (
+            {categoryList.map(({ name: category, count }) => (
               <CategoryCard
                 key={category}
                 name={category}
                 icon={Package}
-                productCount={products.filter(p => p.category === category).length}
+                productCount={count}
                 href={`/products?category=${category}`}
               />
             ))}

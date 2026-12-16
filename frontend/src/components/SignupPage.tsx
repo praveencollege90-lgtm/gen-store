@@ -1,12 +1,15 @@
 import { useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import { Loader2, Lock, Mail, Phone, User, UserPlus } from "lucide-react";
 import { AuthField, AuthLayout } from "./store/AuthLayout";
-import { toast } from "sonner@2.0.3";
-import { API_BASE } from "../config"; // ⭐ ADDED
+import { toast } from "sonner";
+import { useAuth } from "../context/AuthContext";
+import { errorMessage } from "../lib/api";
 
 export function SignupPage() {
   const navigate = useNavigate();
+  const { signup } = useAuth();
+  const from = (useLocation().state as { from?: string } | null)?.from;
   const [submitting, setSubmitting] = useState(false);
   const [formData, setFormData] = useState({
     name: "",
@@ -42,34 +45,12 @@ export function SignupPage() {
 
     setSubmitting(true);
     try {
-      // ⭐ REAL BACKEND SIGNUP REQUEST
-      const res = await fetch(`${API_BASE}/auth/register`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          name: formData.name,
-          email: formData.email,
-          phone: formData.phone,
-          password: formData.password,
-        }),
-      });
-
-      const data = await res.json();
-
-      if (!res.ok) {
-        toast.error(data.message || "Signup failed");
-        setSubmitting(false);
-        return;
-      }
-
-      toast.success("Account created successfully!");
-
-      setTimeout(() => {
-        navigate("/login");
-      }, 1200);
+      const { name, email, phone, password } = formData;
+      await signup({ name, email, phone, password });
+      toast.success("Welcome! Your account is ready.");
+      navigate(from || "/", { replace: true });
     } catch (err) {
-      toast.error("Something went wrong");
-      console.error(err);
+      toast.error(errorMessage(err));
       setSubmitting(false);
     }
   };
@@ -83,7 +64,7 @@ export function SignupPage() {
     <AuthLayout
       heading="Join Rangar GenStore and shop smarter."
       intro="Create an account to save your cart, check out faster and unlock member-only offers."
-      points={["Free delivery on your first order", "Save your favorite items", "Exclusive member deals every week"]}
+      points={["10% off your first order with FRESH10", "Your order history in one place", "Free delivery on orders over ₹499"]}
     >
       <h1>Create your account</h1>
       <p>It only takes a minute.</p>
@@ -134,7 +115,7 @@ export function SignupPage() {
 
         <p className="rg-auth-switch">
           Already have an account?{" "}
-          <Link to="/login" className="rg-link">
+          <Link to="/login" state={{ from }} className="rg-link">
             Login
           </Link>
         </p>

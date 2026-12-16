@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 480" width="480" height="480" font-family="'Plus Jakarta Sans','Segoe UI',Roboto,Arial,sans-serif" text-anchor="middle">
+  <title>Barfila Veg Samosa, Pack of 12</title>
+  <rect width="480" height="480" fill="#e3eef3"/>
+  <circle cx="240" cy="232" r="186" fill="#fff" opacity=".5"/>
+  <ellipse cx="240" cy="406" rx="140" ry="15" fill="#583e0f" opacity=".2"/>
+  <path d="M126 104l22-24h226l-22 24z" fill="#d5ab60"/>
+      <path d="M352 104l22-24v290l-22 28z" fill="#896118"/>
+      <rect x="126" y="104" width="226" height="294" fill="#c48a22"/>
+      <rect x="126" y="356" width="226" height="42" fill="#9d6e1b"/>
+  <rect x="146" y="132" width="186" height="196" rx="12" fill="#fffdf7"/>
+  <text x="239" y="160" font-size="13.0" font-weight="700" letter-spacing=".8" fill="#93681a">BARFILA</text>
+  <text x="239" y="222.6" font-size="30" font-weight="800" fill="#583e0f">Veg</text>
+  <text x="239" y="257.4" font-size="30" font-weight="800" fill="#583e0f">Samosa</text>
+  <rect x="185" y="294" width="108" height="24" rx="12" fill="#93681a"/>
+  <text x="239" y="311" font-size="13" font-weight="700" fill="#fff">Pack of 12</text>
+</svg>

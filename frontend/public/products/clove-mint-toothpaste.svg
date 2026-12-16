@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 480" width="480" height="480" font-family="'Plus Jakarta Sans','Segoe UI',Roboto,Arial,sans-serif" text-anchor="middle">
+  <title>Daant Dost Clove &amp; Mint Toothpaste, 200 g</title>
+  <rect width="480" height="480" fill="#f3e4ea"/>
+  <circle cx="240" cy="232" r="186" fill="#fff" opacity=".5"/>
+  <ellipse cx="240" cy="406" rx="140" ry="15" fill="#561717" opacity=".2"/>
+  <path d="M152 78h176l-18 274H170z" fill="#bf3434"/>
+      <rect x="148" y="66" width="184" height="24" rx="4" fill="#8f2727"/>
+      <rect x="188" y="352" width="104" height="50" rx="8" fill="#fff"/>
+      <path d="M204 358v38M220 358v38M236 358v38M252 358v38M268 358v38" stroke="#e5aeae" stroke-width="3"/>
+  <rect x="174" y="122" width="132" height="196" rx="12" fill="#fffdf7"/>
+  <text x="240" y="150" font-size="13.0" font-weight="700" letter-spacing=".8" fill="#8f2727">DAANT DOST</text>
+  <text x="240" y="204.7" font-size="19" font-weight="800" fill="#561717">Clove &amp;</text>
+  <text x="240" y="226.7" font-size="19" font-weight="800" fill="#561717">Mint</text>
+  <text x="240" y="248.7" font-size="19" font-weight="800" fill="#561717">Toothpaste</text>
+  <rect x="207" y="284" width="66" height="24" rx="12" fill="#8f2727"/>
+  <text x="240" y="301" font-size="13" font-weight="700" fill="#fff">200 g</text>
+</svg>

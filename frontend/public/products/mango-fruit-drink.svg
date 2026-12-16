@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 480" width="480" height="480" font-family="'Plus Jakarta Sans','Segoe UI',Roboto,Arial,sans-serif" text-anchor="middle">
+  <title>Ras Bagiya Mango Fruit Drink, 1 L</title>
+  <rect width="480" height="480" fill="#e2efe6"/>
+  <circle cx="240" cy="232" r="186" fill="#fff" opacity=".5"/>
+  <ellipse cx="240" cy="406" rx="140" ry="15" fill="#653e09" opacity=".2"/>
+  <path d="M166 138l30-46h104l30 46z" fill="#e8a74f"/>
+      <rect x="196" y="72" width="104" height="22" rx="3" fill="#b36e10"/>
+      <path d="M166 138h164v248a14 14 0 0 1-14 14H180a14 14 0 0 1-14-14z" fill="#e08a14"/>
+      <path d="M166 350q41-24 82 0t82 0v36a14 14 0 0 1-14 14H180a14 14 0 0 1-14-14z" fill="#af6c10"/>
+  <rect x="178" y="158" width="140" height="168" rx="12" fill="#fffdf7"/>
+  <text x="248" y="186" font-size="13.0" font-weight="700" letter-spacing=".8" fill="#a8680f">RAS BAGIYA</text>
+  <text x="248" y="221.5" font-size="25" font-weight="800" fill="#653e09">Mango</text>
+  <text x="248" y="250.5" font-size="25" font-weight="800" fill="#653e09">Fruit</text>
+  <text x="248" y="279.5" font-size="25" font-weight="800" fill="#653e09">Drink</text>
+  <rect x="223.4" y="292" width="49.2" height="24" rx="12" fill="#a8680f"/>
+  <text x="248" y="309" font-size="13" font-weight="700" fill="#fff">1 L</text>
+</svg>

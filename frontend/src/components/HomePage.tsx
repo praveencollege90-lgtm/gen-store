@@ -10,40 +10,30 @@ import {
   Sparkles,
   Truck,
 } from 'lucide-react';
-import { toast } from 'sonner@2.0.3';
-import {
-  categories,
-  countInCategory,
-  getBestSellers,
-  getNewArrivals,
-  getSpecialOffers,
-  getTrendingProducts,
-  Product,
-} from '../data/mockData';
+import { toast } from 'sonner';
+import { useCatalogue } from '../context/CatalogueContext';
+import { useLoad } from '../hooks/useLoad';
+import { fetchProducts } from '../lib/api';
 import { formatPrice } from '../lib/format';
 import { ImageWithFallback } from './figma/ImageWithFallback';
-import { ProductGrid } from './store/ProductGrid';
+import { LoadedGrid } from './store/ProductGrid';
 import { STORE, categoryHref, categoryImage, categoryTint } from './store/storeInfo';
 
 const HERO_IMAGE = 'https://images.unsplash.com/photo-1542838132-92c53300491e?w=1600&q=80';
 
-type ShelfKey = 'trending' | 'best' | 'new';
+type ShelfKey = 'featured' | 'bestselling' | 'rating';
 
-const SHELVES: Record<ShelfKey, { label: string; get: () => Product[] }> = {
-  trending: { label: 'Trending', get: getTrendingProducts },
-  best: { label: 'Best sellers', get: getBestSellers },
-  new: { label: 'New arrivals', get: getNewArrivals },
+const SHELVES: Record<ShelfKey, string> = {
+  featured: 'Featured',
+  bestselling: 'Best sellers',
+  rating: 'Top rated',
 };
 
 export function HomePage() {
-  const [shelf, setShelf] = useState<ShelfKey>('trending');
-  // Always show two full rows: top up short collections with other products.
-  const shelfList = SHELVES[shelf].get();
-  const shelfProducts = [
-    ...shelfList,
-    ...getNewArrivals().filter((p) => !shelfList.includes(p)),
-  ].slice(0, 8);
-  const offers = getSpecialOffers().slice(0, 4);
+  const { categories } = useCatalogue();
+  const [shelf, setShelf] = useState<ShelfKey>('featured');
+  const shelfResult = useLoad(() => fetchProducts({ sort: shelf, in_stock: true, limit: 8 }), [shelf]);
+  const offersResult = useLoad(() => fetchProducts({ sort: 'discount', on_offer: true, in_stock: true, limit: 4 }), []);
 
   const copyCode = async () => {
     try {
@@ -141,13 +131,13 @@ export function HomePage() {
               <span className="rg-trust-icon"><RotateCcw /></span>
               <div>
                 <strong>Easy returns</strong>
-                <span>No-questions refunds</span>
+                <span>Within 7 days</span>
               </div>
             </li>
             <li className="rg-trust-item">
               <span className="rg-trust-icon"><ShieldCheck /></span>
               <div>
-                <strong>Secure payments</strong>
+                <strong>Pay your way</strong>
                 <span>UPI, cards &amp; COD</span>
               </div>
             </li>
@@ -168,13 +158,13 @@ export function HomePage() {
             </Link>
           </div>
           <div className="rg-cats">
-            {categories.map((category) => (
+            {categories.map(({ name: category, count }) => (
               <Link key={category} to={categoryHref(category)} className="rg-cat">
                 <span className="rg-cat-img" style={{ ['--rg-cat-bg' as string]: categoryTint(category) }}>
-                  <ImageWithFallback src={categoryImage(category)} alt="" loading="lazy" />
+                  {categoryImage(category) && <ImageWithFallback src={categoryImage(category)} alt="" loading="lazy" />}
                 </span>
                 <span className="rg-cat-name">{category}</span>
-                <span className="rg-cat-count">{countInCategory(category)} items</span>
+                <span className="rg-cat-count">{count} {count === 1 ? 'item' : 'items'}</span>
               </Link>
             ))}
           </div>
@@ -199,13 +189,13 @@ export function HomePage() {
                   className={`rg-tab ${shelf === key ? 'is-active' : ''}`}
                   onClick={() => setShelf(key)}
                 >
-                  {SHELVES[key].label}
+                  {SHELVES[key]}
                 </button>
               ))}
             </div>
           </div>
-          <div role="tabpanel" aria-label={SHELVES[shelf].label}>
-            <ProductGrid products={shelfProducts} />
+          <div role="tabpanel" aria-label={SHELVES[shelf]}>
+            <LoadedGrid result={shelfResult} placeholders={8} />
           </div>
           <div style={{ textAlign: 'center', marginTop: 32 }}>
             <Link to="/products" className="rg-btn rg-btn--outline">
@@ -221,12 +211,11 @@ export function HomePage() {
           <div className="rg-banner">
             <div>
               <span className="rg-tag rg-tag--amber">
-                <Sparkles size={12} /> Weekly offer
+                <Sparkles size={12} /> Welcome offer
               </span>
               <h2>Get 10% off your first order</h2>
               <p>
                 New here? Use the code below at checkout on orders over {formatPrice(STORE.freeDeliveryOver)}.
-                Valid this week only.
               </p>
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12, alignItems: 'center' }}>
                 <span className="rg-code">
@@ -264,11 +253,11 @@ export function HomePage() {
               </span>
               <h2 id="rg-offers-title" className="rg-h2">Special offers</h2>
             </div>
-            <Link to="/products?sort=discount" className="rg-link">
+            <Link to="/products?on_offer=1&sort=discount" className="rg-link">
               See all deals <ArrowRight size={16} />
             </Link>
           </div>
-          <ProductGrid products={offers} />
+          <LoadedGrid result={offersResult} placeholders={4} />
         </div>
       </section>
     </div>
