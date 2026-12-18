@@ -8,6 +8,7 @@
     "dev": "nodemon server.js",
     "db:setup": "node scripts/setup-db.js",
     "db:reset": "node scripts/setup-db.js --reset",
+    "db:setup:live": "node --env-file=.env.production scripts/setup-db.js --live",
     "images": "node scripts/generate-product-images.js",
     "test": "jest --runInBand"
   },

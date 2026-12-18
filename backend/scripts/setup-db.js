@@ -7,12 +7,16 @@
 //   --if-empty          does nothing when the store already has orders (used
 //                       by Docker, so a restart keeps your changes)
 //
+//   npm run db:setup:live   the same as --if-empty, for the online database:
+//                       reads backend/.env.production and insists on a
+//                       private admin password
+//
 // Reads connection settings from backend/.env.
-require("dotenv").config();
 const fs = require("fs");
 const path = require("path");
 const mysql = require("mysql2/promise");
 const bcrypt = require("bcrypt");
+const { connectionOptions, TIME_ZONE } = require("../config/connection");
 const { categories, products, promoCodes } = require("../seeds/catalogue");
 const { seedActivity } = require("../seeds/activity");
 
@@ -97,17 +101,19 @@ async function setupDatabase({ reset = false, activity = true, ifEmpty = false }
   const database = process.env.DB_NAME || "genstore";
   if (!/^\w+$/.test(database)) throw new Error(`Invalid DB_NAME: ${database}`);
   const conn = await mysql.createConnection({
-    host: process.env.DB_HOST || "localhost",
-    port: Number(process.env.DB_PORT || 3306),
-    user: process.env.DB_USER || "root",
-    password: process.env.DB_PASS || "",
+    ...connectionOptions(),
     charset: "utf8mb4",
     multipleStatements: true,
   });
   try {
+    await conn.query(`SET time_zone = '${TIME_ZONE}'`);
     if (ifEmpty && (await hasOrders(conn, database))) return { database, skipped: true };
     if (reset) await conn.query(`DROP DATABASE IF EXISTS \`${database}\``);
-    await conn.query(`CREATE DATABASE IF NOT EXISTS \`${database}\` CHARACTER SET utf8mb4`);
+    // ai_ci ignores capitals in searches and emails. It is MySQL 8's default,
+    // but TiDB's default does not.
+    await conn.query(
+      `CREATE DATABASE IF NOT EXISTS \`${database}\` CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci`
+    );
     await conn.query(`USE \`${database}\``);
     await conn.query(fs.readFileSync(path.join(__dirname, "..", "migrations", "schema.sql"), "utf8"));
     await upgradeOldTables(conn, database);
@@ -128,7 +134,13 @@ async function setupDatabase({ reset = false, activity = true, ifEmpty = false }
 }
 
 if (require.main === module) {
-  setupDatabase({ reset: process.argv.includes("--reset"), ifEmpty: process.argv.includes("--if-empty") })
+  const has = (flag) => process.argv.includes(flag);
+  const password = process.env.ADMIN_PASSWORD || "";
+  if (has("--live") && (password === "admin123" || password.length < 10)) {
+    console.error("Set ADMIN_PASSWORD in backend/.env.production to a private password of 10 or more characters.");
+    process.exit(1);
+  }
+  setupDatabase({ reset: has("--reset"), ifEmpty: has("--if-empty") || has("--live") })
     .then(({ database, email, skipped }) =>
       console.log(
         skipped

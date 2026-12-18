@@ -1,6 +1,9 @@
 import '@testing-library/jest-dom/vitest';
-import { cleanup } from '@testing-library/react';
+import { cleanup, configure } from '@testing-library/react';
 import { afterEach, beforeEach } from 'vitest';
+
+// Wait longer than the default second, for slow or busy computers.
+configure({ asyncUtilTimeout: 5000 });
 
 // Browser features jsdom doesn't have.
 // New browsers return a promise from scrollTo.

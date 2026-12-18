@@ -1,16 +1,15 @@
 const mysql = require("mysql2/promise");
-require("dotenv").config();
+const { connectionOptions, TIME_ZONE } = require("./connection");
 
 const pool = mysql.createPool({
-  host: process.env.DB_HOST || "localhost",
-  port: process.env.DB_PORT ? Number(process.env.DB_PORT) : 3306,
-  user: process.env.DB_USER || "root",
-  password: process.env.DB_PASS || "",
+  ...connectionOptions(),
   database: process.env.DB_NAME || "genstore",
   waitForConnections: true,
   connectionLimit: 10,
   queueLimit: 0,
   decimalNumbers: true, // prices as numbers, not strings
 });
+// Queued on the new connection, so it runs before any other query.
+pool.pool.on("connection", (conn) => conn.query(`SET time_zone = '${TIME_ZONE}'`));
 
 module.exports = pool;

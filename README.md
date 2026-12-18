@@ -146,6 +146,7 @@ Promo codes: `FRESH10` (10% off a first order of â‚¹499 or more) and `SAVE50` (â
 | backend | `npm start` | API |
 | backend | `npm run db:setup` | Creates tables, dummy data and accounts. Safe to re-run: keeps accounts and orders, but puts the sample products' prices and stock back. |
 | backend | `npm run db:reset` | **Deletes the whole database**, then sets it up again |
+| backend | `npm run db:setup:live` | Fills the online database once, using `backend/.env.production` |
 | backend | `npm run images` | Redraws the old SVG pack illustrations (the store now uses the photos in `frontend/public/products/*.jpg`; see `CREDITS.md` there) |
 | backend | `npm test` | API and pricing tests (see below) |
 | frontend | `npm run dev` | Vite dev server on port 3000 |
@@ -166,6 +167,7 @@ or give the tests another connection with `TEST_DB_HOST`, `TEST_DB_PORT`, `TEST_
 
 ## Documentation
 
+- [docs/deployment.md](docs/deployment.md): putting the store online for free (Vercel, Render, TiDB Cloud)
 - [docs/architecture.md](docs/architecture.md): system design, database schema, API reference, request flows
 - [docs/implementation-plan.md](docs/implementation-plan.md): current state, known issues, roadmap
 - [docs/project-report.pdf](docs/project-report.pdf): original academic project report

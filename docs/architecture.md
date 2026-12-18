@@ -240,7 +240,7 @@ Entry point: `src/main.tsx` → `src/App.tsx` (React Router, wrapped in the logi
 
 | File | Variables |
 |---|---|
-| `backend/.env` | `PORT`, `FRONTEND_URL`, `DB_HOST`, `DB_PORT`, `DB_USER`, `DB_PASS`, `DB_NAME`, `JWT_SECRET`, `ADMIN_EMAIL`, `ADMIN_PASSWORD`, optional `TRUST_PROXY` (number of proxies in front), `TEST_DB_*` (tests only) |
+| `backend/.env` | `PORT`, `FRONTEND_URL`, `DB_HOST`, `DB_PORT`, `DB_USER`, `DB_PASS`, `DB_NAME`, `DB_SSL` (`true` for an encrypted connection), `JWT_SECRET`, `ADMIN_EMAIL`, `ADMIN_PASSWORD`, optional `TRUST_PROXY` (number of proxies in front), `TEST_DB_*` (tests only) |
 | `frontend/.env` | `VITE_API_BASEURL` |
 | environment, for Docker | `WEB_PORT`, `DB_PASS`, `JWT_SECRET`, `ADMIN_PASSWORD` |
 

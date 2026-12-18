@@ -27,7 +27,7 @@ What is built, its known limits, and what a real launch would still need. The go
 | Product pictures are set by address; there is no upload | admin products | Add file storage |
 | The admin order list loads every order at once | `GET /orders/admin/all` | Add pages once there are thousands |
 | Database changes are handled by `setup-db.js` | backend | Use a migrations tool such as Knex |
-| No HTTPS | Docker setup | Put it behind a host or proxy that provides it |
+| No HTTPS | Docker setup | Put it behind a host or proxy that provides it (Vercel and Render do, see `deployment.md`) |
 
 ## Future scope (from the report, section 9)
 
