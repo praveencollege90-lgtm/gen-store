@@ -107,7 +107,7 @@ export function Footer() {
             </ul>
           </nav>
 
-          <div>
+          <div className="rg-footer-contact-col">
             <h3>Contact us</h3>
             <ul className="rg-footer-contact">
               <li>
