@@ -1,5 +1,7 @@
 // Dummy catalogue. Every brand here is invented for this demo.
-// `pack` and `colour` are only used by scripts/generate-product-images.js.
+// `pack` and `colour` are only used by scripts/generate-product-images.js, which draws
+// the old SVG pack illustrations. The store now shows the photos in
+// frontend/public/products/*.jpg (credits in CREDITS.md there).
 
 const categories = [
   { id: 1, name: "Grocery" },
@@ -68,7 +70,7 @@ const products = rows.map(
   ([id, category_id, brand, name, unit, price, mrp, stock, featured, pack, colour, description]) => ({
     id, category_id, brand, name, unit, price, mrp, stock,
     featured: Boolean(featured), pack, colour, description,
-    image: `/products/${slug(name)}.svg`,
+    image: `/products/${slug(name)}.jpg`,
   })
 );
 

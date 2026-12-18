@@ -32,7 +32,7 @@ export const user = { id: 7, name: 'Asha Verma', email: 'asha@example.com', role
 
 export const cartRow = {
   id: 1, product_id: 3, quantity: 2, name: 'Toor Dal', unit: '1 kg', price: 169, mrp: 190,
-  stock: 5, image: '/products/toor-dal.svg', category_name: 'Grocery',
+  stock: 5, image: '/products/toor-dal.jpg', category_name: 'Grocery',
 };
 
 export const cartAnswer = (changes: object = {}) => ({

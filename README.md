@@ -146,7 +146,7 @@ Promo codes: `FRESH10` (10% off a first order of â‚¹499 or more) and `SAVE50` (â
 | backend | `npm start` | API |
 | backend | `npm run db:setup` | Creates tables, dummy data and accounts. Safe to re-run: keeps accounts and orders, but puts the sample products' prices and stock back. |
 | backend | `npm run db:reset` | **Deletes the whole database**, then sets it up again |
-| backend | `npm run images` | Redraws the product pictures from `seeds/catalogue.js` |
+| backend | `npm run images` | Redraws the old SVG pack illustrations (the store now uses the photos in `frontend/public/products/*.jpg`; see `CREDITS.md` there) |
 | backend | `npm test` | API and pricing tests (see below) |
 | frontend | `npm run dev` | Vite dev server on port 3000 |
 | frontend | `npm run build` | Production build into `frontend/build/` |

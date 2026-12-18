@@ -56,6 +56,11 @@ async function upgradeOldTables(conn, database) {
         SET od.product_name = p.name WHERE od.product_name IS NULL`
   );
   await conn.query("UPDATE orders SET subtotal = total_amount WHERE subtotal IS NULL");
+  // The sample products moved from drawn SVG packs to photos. Images an admin
+  // changed are left alone.
+  await conn.query("UPDATE products SET image = REPLACE(image, '.svg', '.jpg') WHERE image IN (?)", [
+    products.map((p) => p.image.replace(/\.jpg$/, ".svg")),
+  ]);
 }
 
 async function seedCatalogue(conn) {
